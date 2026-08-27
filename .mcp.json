@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nthbouncer": {
+      "type": "http",
+      "url": "https://nthbouncer.com/mcp"
+    }
+  }
+}

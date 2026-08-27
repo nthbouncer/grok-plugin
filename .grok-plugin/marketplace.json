@@ -1,0 +1,16 @@
+{
+  "name": "nthbouncer",
+  "description": "Official nthbouncer plugins for Grok Build",
+  "owner": {
+    "name": "nthbouncer"
+  },
+  "plugins": [
+    {
+      "name": "nthbouncer",
+      "description": "Connect Grok to nthbouncer pools over MCP. OAuth consent, short-lived session keys, no token paste.",
+      "source": "./",
+      "homepage": "https://github.com/nthbouncer/grok-plugin",
+      "keywords": ["nthbouncer", "concurrency", "rate-limit", "mcp", "pools"]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "nthbouncer",
+  "version": "1.0.0",
+  "description": "Admit N concurrent requests across every caller. Connect Grok Build and Grok.com to nthbouncer pools over MCP (OAuth, no token paste).",
+  "author": {
+    "name": "nthbouncer",
+    "url": "https://nthbouncer.com"
+  },
+  "homepage": "https://nthbouncer.com",
+  "repository": "https://github.com/nthbouncer/grok-plugin",
+  "license": "MIT",
+  "keywords": ["nthbouncer", "concurrency", "rate-limit", "mcp", "pools", "api", "grok", "xai"],
+  "logo": "assets/logo.svg"
+}
