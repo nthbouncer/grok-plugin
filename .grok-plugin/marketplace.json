@@ -7,10 +7,12 @@
   "plugins": [
     {
       "name": "nthbouncer",
-      "description": "Connect Grok to nthbouncer pools over MCP. OAuth consent, short-lived session keys, no token paste.",
+      "description": "Connect Grok to nthbouncer over MCP. OAuth consent, short-lived session keys, no token paste. Tools come from nthbouncer.com/mcp.",
       "source": "./",
       "homepage": "https://github.com/nthbouncer/grok-plugin",
-      "keywords": ["nthbouncer", "concurrency", "rate-limit", "mcp", "pools"]
+      "category": "development",
+      "keywords": ["nthbouncer"],
+      "domains": ["nthbouncer.com"]
     }
   ]
 }

@@ -1,30 +1,35 @@
 # nthbouncer for Grok
 
-Connect **Grok Build** and **Grok.com** to [nthbouncer](https://nthbouncer.com)
-so Grok can call rate-limited origins through a concurrency-governed pool.
+This repository is a frozen install pointer. It connects **Grok Build** and
+**Grok.com** to [nthbouncer](https://nthbouncer.com) by pointing at
+nthbouncer's own remote MCP.
+
+```
+https://nthbouncer.com/mcp
+```
+
+`tools/list` on that URL is the source of truth for what Grok can call.
+This repo does not ship tool schemas or a playbook. Product logic lives
+on the MCP, not here.
+
 Short-lived session keys. No origin credentials in chat. No API token to paste.
 
-## Grok.com (bot / connectors) — primary path
+## Grok.com — custom connector
+
+There is no third-party connector catalog on Grok.com. Add nthbouncer as a
+custom MCP connector:
 
 1. Open [grok.com/connectors](https://grok.com/connectors).
 2. Click **New Connector** → **Custom**.
 3. Name: `nthbouncer`.
-4. Server URL:
+4. Server URL: `https://nthbouncer.com/mcp`
+5. Complete the nthbouncer OAuth screen.
 
-   ```
-   https://nthbouncer.com/mcp
-   ```
+For Grok Business / Enterprise, a team admin must provision the custom MCP
+URL in the [cloud console](https://docs.x.ai/grok/connector-management)
+before members see it.
 
-5. Complete the nthbouncer OAuth screen (org, pools, create/adopt flags).
-   There is no token to paste.
-
-Grok discovers the MCP tools and can use them in chat like any other connector.
-
-For Grok Business / Enterprise, a team admin must provision the connector in the
-[cloud console](https://docs.x.ai/grok/connector-management) before members see
-it.
-
-## Grok Build (CLI / plugins)
+## Grok Build — plugin marketplace
 
 Add this marketplace, then install:
 
@@ -38,23 +43,22 @@ Or point a local checkout with `--plugin-dir`.
 Grok Build also reads Claude-compatible plugin layouts, so
 `nthbouncer/claude-plugin` works as a fallback.
 
-## What you get
+## What this plugin is
 
 | Component | Purpose |
 |-----------|---------|
-| MCP `nthbouncer` | Pool discovery, create, adopt, session keys, usage |
-| Skill `use-nthbouncer-pools` | On a 429, recommend a pool and swap the client |
-| Skill `find-nthbouncer-candidates` | Repo review for origins that should sit behind a pool |
+| `.mcp.json` | HTTP pointer at `https://nthbouncer.com/mcp` (OAuth) |
+
+The official Grok Build catalog is a separate PR to
+`xai-org/plugin-marketplace` that pins a commit SHA of this repo.
 
 Review or disconnect under **Settings → Connected agents** on nthbouncer.
 
-## What it does not need
+## Network and credentials
 
-No Control API token. That path is for CI — see
-[Control API docs](https://nthbouncer.com/docs/api/control). You do not need it
-for this plugin.
-
-## Try
-
-- "List my nthbouncer pools and start a read-only session for the origin returning 429."
-- "Review this repo for HTTPS origins that should sit behind an nthbouncer pool."
+- **Endpoint:** `https://nthbouncer.com/mcp`
+- **Auth:** nthbouncer OAuth. No Control API token, and no origin secret
+  to paste.
+- The Control API is a CI path — see
+  [Control API docs](https://nthbouncer.com/docs/api/control). You do not
+  need it for this plugin.
